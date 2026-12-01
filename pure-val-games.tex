@@ -1,0 +1,57 @@
+%!TEX root = main.tex
+%!TEX spellcheck = en-UK
+
+We start by proposing a validity game where the player $\I$ may take two roles as a proponent: classical or intuitionistic. We will denote them by $\PC$ and $\PI$.  
+
+\elaine{Question: how the intuitionistic proponent ``forgets'' its options when the proponent is classical or $\I$ is playing as a classical oponent?}
+
+\begin{figure}
+\begin{minipage}[t]{\textwidth}
+    \hrulefill
+\begin{description}
+\item[$(\PI_\wedge)$] At  $\PI:A\wedge B$, \You
+    choose between $\PI:A$ and 
+    $\PI:A$ to continue the game. 
+    
+\item[$(\Op_\wedge)$] At $\Op:
+    A \wedge B$, \Ic choose between $\Op:A$
+    and $\Op:B$ to continue the game. 
+
+\vspace{2mm}
+
+\item[$(\PI_{\vee_i})$] At $\PI: A \vee_i B$, \Ic choose between $\PI:A$ and $\PI:B$ to continue the game.
+
+\item[$(\Op_{\vee_i})$] At $\Op: A \vee_i B$, \You choose between $\Op:A$ and $\Op:B$ to continue the game.
+
+\vspace{2mm}
+
+\item[$(\PC_{\vee_c})$] At $\PC: A \vee_c B$, \Ic choose between $\PC:A$ and $\PC:B$ to continue the game.
+
+\item[$(\Op_{\vee_c})$] At $\Op: A \vee_c B$, \You choose between $\Op:A$ and $\Op:B$ to continue the game.
+
+\vspace{2mm}
+
+\item[$(\PI_\neg)$] At $\PI: \neg A$, the game continues with $\Op: A$.
+
+\item[$(\Op_\neg)$] At $\Op: \neg A$,  the game continues with $\PI: A$.
+
+\vspace{2mm}
+
+\item[$(\PI_{\iimp})$] At $\PI: A \iimp B$,  \Ic choose between $\Op:A$ and $\PI:B$ to continue the game.
+
+\item[$(\Op_{\iimp})$] At $\Op: A \iimp B$, \You choose between $\PI:A$ and $\Op:B$ to continue the game.
+
+\vspace{2mm}
+
+\item[$(\PC_{\cimp})$] At $\PC: A \cimp B$,  \Ic choose between $\Op:A$ and  $\PC:B$ to continue the game.
+
+\item[$(\Op_{\cimp})$] At $\Op: A \cimp B$,  \You choose between $\PI:A$ and  $\Op:B$ to continue the game.
+
+\vspace{2mm}
+
+
+\end{description}
+    \hrulefill
+\end{minipage}
+\caption{Pure validity game}
+\end{figure}
