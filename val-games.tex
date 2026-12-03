@@ -1,0 +1,157 @@
+%!TEX root = main.tex
+%!TEX spellcheck = en-UK
+
+In~\cite{luiz17}, an ecumenical Kripke semantics was introduced in which the classical connectives are interpreted via a double-negation translation. Their semantic clauses thus inherit the dependence on accessible worlds characteristic of intuitionistic negation. Here, we propose an alternative ecumenical semantics in which classical behaviour is captured through a classical notion of negation. 
+
+The resulting clauses for the classical connectives are \emph{local}: they refer to the evaluation of their immediate subformulas at the current world, without introducing quantification over accessible worlds. %This way a classical version of the game would coincide with provability in classical logics!
+
+\begin{definition}\label{def:ekripke} 
+A {\em birelational Kripke model} $\m$ is a pair $\langle F,V\rangle$ where $F=\langle W,\leq\rangle$ is an intuitionistic Kripke frame and $V$ is an intuitionistic valuation, \ie, $V$ is a mapping associating with each propositional variable $p$ an element of $U_{\leq}$, where $U_{\leq}$ is the set of all uppersets of $\langle W,\leq\rangle$, \ie, all sets $U\subseteq W$ such that if $w\in U$ and $w\leq v$, then $v\in U$.
+
+An {\em ecumenical Kripke model} is a birelational Kripke model such that truth of an ecumenical formula at a point $w$ is the
+smallest relation $\models$ satisfying 
+
+\noindent
+$
+\begin{array}{l@{\quad}c@{\quad}l}
+\m,w\models p & \mbox{ iff } & p\in \val(w);\\
+\m,w\models A\wedge B & \mbox{ iff } & \m,w\models A \mbox{ and } \m,w\models B;\\
+\m,w\models A\vee_i B & \mbox{ iff } & \m,w\models A \mbox{ or } \m,w\models B;\\
+\m,w\models A\iimp B & \mbox{ iff } & \text{for all } v \text{ such that  }w \leq v, \m,v\models A \mbox{ implies }  \m,v\models B;\\
+\m,w \models \bot & & \mbox{never holds};\\
+\m,w\models \neg A & \mbox{ iff } &    \text{for all } v \text{ such that  }w \leq v, \m,v\not\models A ;\\
+\m,w\models A\vee_c B & \mbox{ iff } & \text{for all } v,u \text{ such that  }w \leq v,v \leq u, \m,v\models A \mbox{ or } \m,u\models B;\\
+\m,w\models A\cimp B & \mbox{ iff } & \text{for all } v \text{ such that  }w \leq v, \m,v\not\models A \mbox{ or } \text{for all } u \text{ such that  }v \leq u, \m,u\models B.
+\end{array}
+$
+We say that a formula $A$ is {\em valid in a model} $\m=(W,\leq,V)$ if $w\models A$ for all $w\in  W$. A formula $A$ is {\em valid in a frame} $\langle W,\leq\rangle$ if, for all valuations $V$, $A$ is valid in the model $(W,\leq,V)$. Finally, we say a formula $A$ is {\em valid}, denoted by $\models A$, if it is valid in all frames.
+\end{definition}
+
+
+\elaine{Some obs.
+\begin{itemize}
+\item Note that that classical ``locality'' is lost :-/
+\item Carlos' observation: In the intuitionistc game, it should be the case that the opponent has more choices to prove me wrong. This is where the classical locality would make sense...
+\item Can we recover this for eventually externally classical formulas? That is, once a formula is classical the satisfiability becomes classical (forever)?
+\item Katya's interpretation: since classical semantics is not monotone, for dealing with classical connectives we have to unfold the intuitionistic case and copy the classical interpretation everywhere (or something like this).
+\end{itemize}
+}
+
+\subsection{Let's give the ecumenical model another try!}
+
+\noindent
+$
+\begin{array}{l@{\quad}c@{\quad}l}
+\m,w\modelss p & \mbox{ iff } & p\in \val(w);\\
+\m,w\modelss A\wedge B & \mbox{ iff } & \m,w\modelss A \mbox{ and } \m,w\modelss B;\\
+\m,w\modelss A\vee_i B & \mbox{ iff } & \m,w\modelss A \mbox{ or } \m,w\modelss B;\\
+\m,w\models A\iimp B & \mbox{ iff } & \text{for all } v \text{ such that  }w \leq v,   
+\m,v\models A \mbox{ implies }  \m,v\models B;\\
+\m,w \modelss \bot & & \mbox{never holds};\\
+\m,w\models \neg A & \mbox{ iff } &    \text{for all } v \text{ such that  }w \leq v, \m,v\not\models A ;\\
+\m,w\models A & \mbox{ iff } & \m,w\modelsc A \mbox{ if $A$ is classical};\\
+%\m,w\modelsc A & \mbox{ iff } & \m,w\models A \mbox{ if $A$ is neutral/intuitionistic};\\
+%\m,w\models p_c  & \mbox{ iff } & \m,w\models \neg(\neg p_i);\\
+\m,w\modelsc A\vee_c B & \mbox{ iff } & \m,w\modelsc A \mbox{ or } \m,w\modelsc B;\\
+\m,w\modelsc A\to_* B & \mbox{ iff } & \m,w\not\modelsc  A \mbox{ or } \m,w\modelsc B.\\
+\m,w\modelsc \neg A & \mbox{ iff } &   \m,w\not\modelsc A;\\
+\m,w \modelsc \bot & & \mbox{never holds};
+\end{array}
+$
+
+
+We start by playing ecumenical games over the Kripke semantics we have just defined. 
+
+Embedding Kripke semantics into intuitionistic game models bridges the gap between semantic evaluation (evaluating truth based on possible worlds) and interactive proof theory (evaluating truth via a dialogue or game between two players). In a classical Hintikka game, players evaluate a formula in a single, static model. In contrast, to evaluate an intuitionistic formula game-theoretically, the game must take place over a Kripke frame $(W, \le)$, where worlds represent states of information or knowledge that accumulate over time.
+
+Extending Hintikka dialogue games~\cite{Hintikka1973-HINLLA-2} to logics supported by Kripke semantics is conceptually straightforward~\cite{blackburn-synthese,Robert-PhD}: in addition to the current roles of the players and the current formula $F$, one only has to  keep track of the current world $w$ in the model. However, this extension introduces an unfortunate drawback: the {\em game trees}, \ie, labelled trees whose nodes are game states, are no longer determined solely by the syntax of the formula, but instead depend on the relational structure of the model. This is in stark contrast to semantic games for propositional classical logic, where semantic information is required only at the final stage to determine the winner. The loss of uniformity in game trees across all models is a significant limitation of this approach.
+
+As in~\cite{blackburn-synthese,DBLP:conf/wollic/Freiman21,DBLP:conf/csl/PimentelOLFF25}, we address this problem by allowing explicit references to worlds and the accessibility relation within the object language. Let $\A=\{\ag,\b,\ldots\}$ be a non-empty set of agents,
+$\At=\{p,q,\ldots\}$ be a countable set of propositional variables, and $N=\{i,j,\ldots\}$ be a countable set of \emph{nominals}. The language of NAME~is generated by the following grammar
+$$F  ::= p  \mid \neg F  \mid F_1  \wedge F_2  \mid F_1  \vee F_2  \mid  R(i,j) $$
+where $p\in \At$, and $i,j\in N$.  Formulas of the form $p$, $R(i,j)$ are called \emph{elementary}. We shall use $F,G,H$ to range over formulas. 
+The propositional connectives $\top$, $\bot$, $\to$ can be obtained in the usual way. 
+
+Intuitively, nominals are used as names for worlds of the model, while the propositions $R^\pm(i,j)$ state that agent $i$ is a  \emph{friend}/\emph{enemy} (or, more generally, \emph{agrees}/\emph{disagrees}) with
+ $j$. 
+
+
+A model $\mathbb{M}$ is a tuple $\langle \A,\R,\V,\g\rangle$ where $\A$
+is a set (of agents), $\g:N\rightarrow \A$ is called \emph{denotation
+function}, $\R\subseteq \A\times \A$, and $\V:\At\rightarrow
+\mathcal{P}(\A)$. 
+%
+A model is a NAME-model if $\g$ is surjective, \ie, every agent has a name.  
+
+A formula $F$ is true over $\mathbb{M}$, written $\mathbb{M}\Vdash F$ iff
+$\mathbb{M},\ag\Vdash F$, for all agent $\ag\in\A$. For a set of formulas
+$\Delta$, we write $\mathbb{M}\models \Delta$ iff $\mathbb{M}\Vdash \Delta$ for all $F
+\in \Delta$. A formula $F$ is valid iff $\mathbb{M}\Vdash F$ for every
+NAME-model $\mathbb{M}$. For a class of models $\mathfrak{M}$, we write
+$\Delta\models_{\mathfrak{M}} F$ iff $\mathbb{M}\Vdash F$ for every model
+$\mathbb{M}\in \mathfrak{M}$ with $\mathbb{M}\models \Delta$. 
+
+\begin{figure}
+\begin{minipage}[t]{\textwidth}
+    \hrulefill
+\begin{description}
+\item[$(\mathbf{P}_\wedge)$] At $\mathbf{P}, w: \phi_1\wedge \phi_2$, \You
+    choose between $\mathbf{P},w:\phi_1$ and 
+    $\mathbf{P},w:\phi_2$ to continue the game. 
+    
+\item[$(\mathbf{O}_\wedge)$] At $\mathbf{O}, w:
+    \phi_1\wedge \phi_2$, \Ic choose between $\mathbf{O}, w:\phi_1$
+    and $\mathbf{O}, w:\phi_2$ to continue the game. 
+
+\vspace{2mm}
+
+\item[$(\mathbf{P}_{\vee_i})$] At $\mathbf{P}, w: \phi_1 \vee_i \phi_2$, \Ic choose between $\mathbf{P}, w:\phi_1$ and $\mathbf{P}, w:\phi_2$ to continue the game.
+
+\item[$(\mathbf{O}_{\vee_i})$] At $\mathbf{O}, w: \phi_1 \vee_i \phi_2$, \You choose between $\mathbf{O}, w:\phi_1$ and $\mathbf{O}, w:\phi_2$ to continue the game.
+
+\vspace{2mm}
+
+\item[$(\mathbf{P}_{\vee_c})$] At $\mathbf{P}, w: \phi_1 \vee_c \phi_2$, \You choose $v \geq w$, \Ic choose $u \geq v$ and between $\mathbf{P}, u:\phi_1$ and $\mathbf{P}, u:\phi_2$ to continue the game.
+
+\item[$(\mathbf{O}_{\vee_c})$] At $\mathbf{O}, w: \phi_1 \vee_c \phi_2$, \Ic choose $v \geq w$, \You choose $u \geq v$ and between $\mathbf{O}, u:\phi_1$ and $\mathbf{O}, u:\phi_2$ to continue the game.
+
+\vspace{2mm}
+
+\item[$(\mathbf{P}_\neg)$] At $\mathbf{P}, w: \neg \phi$, \You choose $v \geq w$ and the game continues with $\mathbf{O}, v: \phi$.
+
+\item[$(\mathbf{O}_\neg)$] At $\mathbf{O}, w: \neg \phi$, \Ic choose $v \geq w$ and the game continues with $\mathbf{P}, v: \phi$.
+
+\vspace{2mm}
+
+\item[$(\mathbf{P}_{\iimp})$] At $\mathbf{P}, w: \phi_1 \iimp \phi_2$, \You choose $v \geq w$, \Ic choose between $\mathbf{O}, v:\phi_1$ and $\mathbf{P}, v:\phi_2$ to continue the game.
+
+\item[$(\mathbf{O}_{\iimp})$] At $\mathbf{O}, w: \phi_1 \iimp \phi_2$, \Ic choose $v \geq w$, \You choose between $\mathbf{P}, v:\phi_1$ and $\mathbf{O}, v:\phi_2$ to continue the game.
+
+\vspace{2mm}
+
+\item[$(\mathbf{P}_{\cimp})$] At $\mathbf{P}, w: \phi_1 \cimp \phi_2$, \You choose $v \geq w$, \Ic choose between $\mathbf{O}, v:\phi_1$ and ($u \geq v$ and $\mathbf{P}, v:\phi_2$) to continue the game.
+
+\item[$(\mathbf{O}_{\cimp})$] At $\mathbf{O}, w: \phi_1 \cimp \phi_2$, \Ic choose $v \geq w$, \You choose between $\mathbf{P}, v:\phi_1$ and ($u \geq v$ and $\mathbf{O}, u:\phi_2$) to continue the game.
+
+\vspace{2mm}
+
+% \item[$(\mathbf{P}_{})$] At $\mathbf{P}, \ag: \Diamond^\pm \phi$, \You win if there are no $\R^\pm$-successors of $\ag$. Otherwise, \Ic choose an $\R^\pm$-successor $\b$ and the game continues with $\mathbf{P},\b:\phi$.
+
+% \item[$(\mathbf{O}_{})$] At $\mathbf{O},\ag: \Diamond^\pm \phi$, \Ic win if there are no $\R^\pm$-successors of $\ag$. Otherwise, \You choose an $\R^\pm$-successor $\b$ and the game continues with $\mathbf{O},\b:\phi$.
+
+% \vspace{2mm}
+
+% \item[$(\mathbf{P}_{[A]})$] At $\mathbf{P},\ag :  [A]\phi$, \You choose an agent $\b$ and the game continues with $\mathbf{P},\b:\phi$.
+
+% \item[$(\mathbf{O}_{[A]})$] At $\mathbf{O},\ag :  [A]\phi$, \Ic choose an agent $\b$ and the game continues with $\mathbf{O},\b:\phi$.
+
+% \vspace{2mm}
+
+\item[$(\mathbf{P}_{el})$] Let $\phi_{e}$ be an elementary formula. \Ic win and \You lose at $\mathbf{P}, w:\phi_{e}$ iff $~\mathbb{M}, w \models \phi_{e}$. Otherwise, \You win and \Ic lose.
+
+\item[$(\mathbf{O}_{el})$] At $\mathbf{O}, w: \phi_{e}$, \Ic win and \You lose iff $\mathbb{M}, w \not \models \phi_{e}$. Otherwise, \You win and \Ic lose.
+\end{description}
+    \hrulefill
+\end{minipage}
+\caption{Semantic game proposed by Katya}
+\end{figure}
