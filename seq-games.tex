@@ -1,57 +1,143 @@
 %!TEX root = main.tex
 %!TEX spellcheck = en-UK
 
-We start by proposing a validity game where the player $\I$ may take two roles as a proponent: classical or intuitionistic. We will denote them by $\PC$ and $\PI$.  
+In~\cite{DBLP:journals/logcom/MarinPPS25} a pure sequent calculus system ($\LE$) equivalent to Prawitz's ecumenical natrural deduction system $\NE$ was proposed\footnote{See \cite{DBLP:conf/dali/MarinPPS20,DBLP:journals/synthese/PimentelPP21,DBLP:conf/wollic/MarinPPS21,DBLP:conf/calco/PimentelP23,Pereira2024} for further discussion on ecumenism, harmony and purity of ecumenical systems.}. The motivation departs from the observation that ``Although being a powerful tool for describing proof-theoretical properties of Prawitz's $\NE$ is not satisfactory as a logical system since it is not pure''. 
 
-\elaine{Question: how the intuitionistic proponent ``forgets'' its options when the proponent is classical or $\I$ is playing as a classical oponent?}
+The strategy in building a pure system is to (i) work with ``a new notion of polarities for ecumenical formulas''; 
+and (ii) use Girard's notion of stoup \cite{DBLP:journals/mscs/Girard91} to control rule applications by separating contexts into bins. In their system, sequents have the form $\Gamma \Rightarrow \Delta;\Sigma$ where $\Gamma, \Delta, \Sigma$ represent multisets of formulas, and the \textit{stoup} $\Sigma$, is limited to containing exactly one formula. Two structural rules, \textit{Store} and \textit{Dereliction}, control how formulas move in and out of the \textit{stoup} area:
 
-\begin{figure}
-\begin{minipage}[t]{\textwidth}
-    \hrulefill
-\begin{description}
-\item[$(\PI_\wedge)$] At  $\PI:A\wedge B$, \You
-    choose between $\PI:A$ and 
-    $\PI:A$ to continue the game. 
-    
-\item[$(\Op_\wedge)$] At $\Op:
-    A \wedge B$, \Ic choose between $\Op:A$
-    and $\Op:B$ to continue the game. 
+    \begin{center}
+    \begin{minipage}[b]{.3 \textwidth}
+        \begin{prooftree}
+          \AxiomC{$\Gamma \Rightarrow \Delta,P; P$}
+          \UnaryInfC{$\Gamma \Rightarrow \Delta,P;A$}   
+        \end{prooftree}
+    \end{minipage}
+    \begin{minipage}[b]{.3 \textwidth}
+        \begin{prooftree}
+        \AxiomC{$\Gamma \Rightarrow \Delta, N;\bot$}
+        \UnaryInfC{$\Gamma \Rightarrow \Delta; N$}
+        \end{prooftree}
+    \end{minipage}
+    \end{center}
 
-\vspace{2mm}
+Our proposal is to develop a game semantics with respect to the pure ecumenical system described above with two players, $\I$  and $\Y$.
 
-\item[$(\PI_{\vee_i})$] At $\PI: A \vee_i B$, \Ic choose between $\PI:A$ and $\PI:B$ to continue the game.
-
-\item[$(\Op_{\vee_i})$] At $\Op: A \vee_i B$, \You choose between $\Op:A$ and $\Op:B$ to continue the game.
-
-\vspace{2mm}
-
-\item[$(\PC_{\vee_c})$] At $\PC: A \vee_c B$, \Ic choose between $\PC:A$ and $\PC:B$ to continue the game.
-
-\item[$(\Op_{\vee_c})$] At $\Op: A \vee_c B$, \You choose between $\Op:A$ and $\Op:B$ to continue the game.
-
-\vspace{2mm}
-
-\item[$(\PI_\neg)$] At $\PI: \neg A$, the game continues with $\Op: A$.
-
-\item[$(\Op_\neg)$] At $\Op: \neg A$,  the game continues with $\PI: A$.
-
-\vspace{2mm}
-
-\item[$(\PI_{\iimp})$] At $\PI: A \iimp B$,  \Ic choose between $\Op:A$ and $\PI:B$ to continue the game.
-
-\item[$(\Op_{\iimp})$] At $\Op: A \iimp B$, \You choose between $\PI:A$ and $\Op:B$ to continue the game.
-
-\vspace{2mm}
-
-\item[$(\PC_{\cimp})$] At $\PC: A \cimp B$,  \Ic choose between $\Op:A$ and  $\PC:B$ to continue the game.
-
-\item[$(\Op_{\cimp})$] At $\Op: A \cimp B$,  \You choose between $\PI:A$ and  $\Op:B$ to continue the game.
-
-\vspace{2mm}
+{\bf TODO:}
+\begin{itemize}
+\item Define positive and negative formulas. In particular, should we have negation? Add the discussion about 2 negations and how it does not affect {\em provability}, but it does matter for the definition of semantics and game steps.
+\item Question: should we have int. and classical atoms? In my opinion we should not! Hence, if you want to win the game $\neg\neg p\to p$ with an intuitionistic negation, then the implication {\em must be}  classical and the cost is 100. Otherwise one could have an intuitionistic implication and the cost would be 0001...
+\item I've commented weakening, since it can be simulated using dereliction and negation. Is this okay?
+\end{itemize}
 
 
-\end{description}
-    \hrulefill
-\end{minipage}
-\caption{Pure validity game}
+\begin{figure}[htp]
+{\sc Intuitionistic and neutral Rules}
+$$
+\infer[{\wedge L}]{\Seq{\Gamma, A \wedge B}{ \Pi} {\Delta}}{\Seq{\Gamma,
+A, B}{ \Pi}{\Delta}} 
+\quad
+\infer[{\wedge R}]{\Seq{\Gamma}
+{A \wedge B}{\Delta}}{\deduce{\Seq{\Gamma} {A}{\Delta}}{} &\deduce{\Seq{\Gamma}{B}{\Delta}}{}} 
+$$
+$$
+\infer[{\vee_i L}]{\Seq{\Gamma, A \vee_i B}{ \Pi}{\Delta}
+}{\deduce{\Seq{\Gamma, A}{ \Pi}{\Delta}}{} &\deduce{\Seq{\Gamma,B}{\Pi}{\Delta}}{}} 
+\quad
+\infer[{\vee_i R_j}]{\Seq{\Gamma}{ A_1\vee_i A_2}{\Delta}}{\Seq{\Gamma}{ A_j}{\Delta}} 
+$$
+$$
+\infer[{\iimp L}]{\Seq{\Gamma, A\iimp B}{
+\Pi}{\Delta}}
+{\Seq{\Gamma, A\iimp B}{ A}{\Delta} & \Seq{\Gamma , B} 
+{\Pi}\Delta} 
+\quad
+\infer[{\iimp R}]{\Seq{\Gamma}
+{A\iimp B}{\Delta}}{\Seq{\Gamma,A}{B}{\Delta}}
+$$
+{\sc Classical Rules}
+$$
+\infer[\cimp L]{\Seq{\Gamma, A \rightarrow_c B}{C}{\Delta} }{\Seq{\Gamma, A \rightarrow_c B}{A}{\Delta}&\Seq{\Gamma,  B}{\bot}{\Delta}}
+\quad
+\infer[\cimp R]{\Seq{\Gamma} {C}{ A\rightarrow_c B,\Delta}}{\Seq{\Gamma, A}{  \bot}{B,\Delta}} 
+$$
+$$
+\infer[\vee_cL]{\Seq{\Gamma,  A \vee_c B}{C}{\Delta}}{\Seq{\Gamma,A}{ \bot}{\Delta} & \Seq{\Gamma,B}{ \bot}{\Delta}} 
+\quad
+\infer[\vee_cR]{\Seq{\Gamma}{C}{A \vee_c B, \Delta}}{\Seq{\Gamma}{ \bot}{A,B,\Delta}}
+$$
+%$$
+%\infer[L_c]{\Seq{\Gamma, p_c}{C}{\Delta}}{\Seq{\Gamma,p_i}{ \bot}{\Delta}}
+%\quad
+%\infer[R_c]{\Seq{\Gamma}{C}{p_c,\Delta}}{\Seq{\Gamma}{ \bot}{p_i,\Delta}} 
+%$$
+$$
+\infer[{\neg L}]{\Seq{\Gamma,\neg A}{C}{\Delta}
+}{\Seq{\Gamma, \neg A}{  A}{\Delta}}
+\quad
+\infer[{\neg R}]{\Seq{\Gamma} 
+{C}{\Delta,\neg A}}{\Seq{\Gamma,A}{\bot}{\Delta}}
+$$
+{\sc Initial, Decision and Structural Rules}
+$$
+\infer[\init_i]{\Seq{\Gamma,A}{A}{\Delta}}{} 
+\qquad
+\infer[\init_c]{\Seq{\Gamma,A}{\Pi}{A,\Delta}}{} 
+$$
+$$
+\infer[\D]{\Seq{\Gamma}{C}{P,\Delta}}{\Seq{\Gamma}{ P}{P,\Delta}} 
+\qquad
+\infer[\store]{\Seq{\Gamma}{N}{\Delta}}{\Seq{\Gamma}{ \bot}{N,\Delta}}
+%\qquad
+%\infer[\W]{\Seq{\Gamma}{A}{\Delta}}{\Seq{\Gamma}{ \bot}{\Delta}} 
+$$
+{\sc Cut Rules}
+$$
+\begin{array}{c@{\qquad}c}
+\infer[\cut_P]{\Seq{\Gamma}{ \Pi}{\Delta}}{\Seq{\Gamma}{P}{\Delta} & \Seq{P,\Gamma}{ \Pi}{\Delta}} 
+&
+\infer[\cut_N]{\Seq{\Gamma}{ \Pi}{\Delta}}{\Seq{\Gamma}{ \Pi^*}{\Delta, N} & \Seq{N,\Gamma}{ \Pi}{\Delta}} 
+\end{array}
+$$
+\caption{Ecumenical pure  system $\LE$. $N$ is negative and $P$ is positive; $p$ is atomic.  $\Pi^*$ is either $\bot$ or a $P\in\Delta$.}\label{fig:labEK}
 \end{figure}
+
+We shall  characterise $\LE$ proofs as winning strategies (w.s.) in a two-player game, the players denoted $\I$ and~$\Y$. As usual, 
+we will interpret bottom-up proof search in sequent systems as a game where,  at any given state, player $\I$ first 
+chooses a formula of a sequent and, in the next step: 
+\begin{itemize}
+\item if the rule has
+only one premise: $\I$ moves to the premise sequent of the corresponding introduction rule; 
+\item if the rule has two premises, player $\Y$ chooses  a premise sequent in which the game continues
+\end{itemize}
+The state of the game is represented by \textit{one sequent}, corresponding to the subgame chosen to be played.
+
+Now, to capture the notion of {\em costs}, game states include a {\em budget} (modelled as a 0/1 string, that is, an element of $\{0,1\}^{*}$) that decreases whenever a rule is applied. We say that a rule has cost 1 if it is classical, and 0 if it is intuitionistic or neutral.
+%
+Formally we have the following.
+\begin{definition}[The game $\LE$]\label{definition:GLE}
+    $\GLE$ is a game of two players, $\I$ and $\Y$. Game states are tuples $(S,b)$, where $S$ is a sequent and $b\in \{0,1\}^{*}$ is a ``budget''.
+$\GLE$ proceeds in rounds, where he successor state is determined according to the following rule:
+$$
+\begin{array}{lll}
+(S,b)&\quad\leadsto\quad&  \quad (S',b')
+\end{array}
+$$
+A round proceeds as follows: $\I$ chooses a rule  instance  $r$ of $\LE$ such that $S$ is the conclusion of that rule. Depending on  $r$, the round proceeds as follows:
+\begin{enumerate}
+\item {\em Classical budget decrease:} If $r$ is a unary rule classical with premise $S'$, then the game proceeds in the game state $(S',b')$ where $b=1b'$.
+\item {\em Intuitionistic budget decrease:} If $r$ is a unary rule intuitionistic/neutral with premise $S'$, then the game proceeds in the game state $(S',b')$ where $b=0b'$.
+\item {\em $\Y$-choice:} If $r$ is a binary rule with premises $S_1,S_2$, then $\Y$ chooses $S'\in\{S_1,S_2\}$ and the game proceeds in the game state $(S',b')$ where $b=\{0,1\}b'$, depending on the nature of the rule.
+\end{enumerate}
+
+\noindent A {\em winning state} (for $\I$) is a game state $(S,b)$ such that $S$ is an initial sequent of $\LE$ and $b\geq \epsilon$.
+\end{definition}
+
+\begin{definition}[Plays and strategies]
+A {\em play} of $\GLE$ on a game state $(S,b)$ is a sequence $(S_1,b_1),(S_2,b_2),\ldots,(S_n,b_n)$ of game states, where $(S_1,b_1)=(S,b)$ and each $(S_{i+1},b_{i+1})$ arises by playing one round on $(S_i,b_i)$.
+ A {\em strategy} (for $\I$) on a game state $(S,b)$ is defined as a function telling $\I$ how to move in any given state. 
+ A strategy on $(S,b)$ is a {\em winning strategy (w.s.)} if all plays following it eventually reach a winning state.
+We write $\wins{}{\GLE}(S,b)$ if $\I$ has a w.s. in the $\GLE$-game starting on $(S,b)$. 
+\end{definition}
+The intuitive reading of $\wins{}{\GLE}(S,b)$ is: The budget~$b$ suffices to win the game $S$. The budget $b$ measures how classical a formula is.
+
