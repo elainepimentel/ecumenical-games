@@ -78,7 +78,7 @@ $$
 \infer[{\neg R}]{\Seq{\Gamma} 
 {C}{\Delta,\neg A}}{\Seq{\Gamma,A}{\bot}{\Delta}}
 $$
-{\sc Initial, Decision and Structural Rules}
+{\sc Structural Rules}
 $$
 \infer[\init_i]{\Seq{\Gamma,A}{A}{\Delta}}{} 
 \qquad
@@ -91,14 +91,14 @@ $$
 %\qquad
 %\infer[\W]{\Seq{\Gamma}{A}{\Delta}}{\Seq{\Gamma}{ \bot}{\Delta}} 
 $$
-{\sc Cut Rules}
-$$
-\begin{array}{c@{\qquad}c}
-\infer[\cut_P]{\Seq{\Gamma}{ \Pi}{\Delta}}{\Seq{\Gamma}{P}{\Delta} & \Seq{P,\Gamma}{ \Pi}{\Delta}} 
-&
-\infer[\cut_N]{\Seq{\Gamma}{ \Pi}{\Delta}}{\Seq{\Gamma}{ \Pi^*}{\Delta, N} & \Seq{N,\Gamma}{ \Pi}{\Delta}} 
-\end{array}
-$$
+%{\sc Cut Rules}
+%$$
+%\begin{array}{c@{\qquad}c}
+%\infer[\cut_P]{\Seq{\Gamma}{ \Pi}{\Delta}}{\Seq{\Gamma}{P}{\Delta} & \Seq{P,\Gamma}{ \Pi}{\Delta}} 
+%&
+%\infer[\cut_N]{\Seq{\Gamma}{ \Pi}{\Delta}}{\Seq{\Gamma}{ \Pi^*}{\Delta, N} & \Seq{N,\Gamma}{ \Pi}{\Delta}} 
+%\end{array}
+%$$
 \caption{Ecumenical pure  system $\LE$. $N$ is negative and $P$ is positive; $p$ is atomic.  $\Pi^*$ is either $\bot$ or a $P\in\Delta$.}\label{fig:labEK}
 \end{figure}
 
@@ -112,7 +112,7 @@ only one premise: $\I$ moves to the premise sequent of the corresponding introdu
 \end{itemize}
 The state of the game is represented by \textit{one sequent}, corresponding to the subgame chosen to be played.
 
-Now, to capture the notion of {\em costs}, game states include a {\em budget} (modelled as a finite binary string, that is, an element of $\{0,1\}^{*}$) that decreases whenever a rule is applied. We say that a rule has cost 1 if it is classical, and 0 if it is intuitionistic or neutral.
+Now, to capture the notion of {\em costs}, game states include a {\em budget}, modelled as a finite binary string, that is, an element of $\{0,1\}^{*}$ with empty string $\epsilon$ that decreases whenever a rule is applied. We say that a rule has cost 1 if it is classical, and 0 if it is intuitionistic or neutral.
 %
 Formally we have the following.
 \begin{definition}[The game $\LE$]\label{definition:GLE}
