@@ -112,7 +112,7 @@ only one premise: $\I$ moves to the premise sequent of the corresponding introdu
 \end{itemize}
 The state of the game is represented by \textit{one sequent}, corresponding to the subgame chosen to be played.
 
-Now, to capture the notion of {\em costs}, game states include a {\em budget} (modelled as a 0/1 string, that is, an element of $\{0,1\}^{*}$) that decreases whenever a rule is applied. We say that a rule has cost 1 if it is classical, and 0 if it is intuitionistic or neutral.
+Now, to capture the notion of {\em costs}, game states include a {\em budget} (modelled as a finite binary string, that is, an element of $\{0,1\}^{*}$) that decreases whenever a rule is applied. We say that a rule has cost 1 if it is classical, and 0 if it is intuitionistic or neutral.
 %
 Formally we have the following.
 \begin{definition}[The game $\LE$]\label{definition:GLE}
@@ -125,6 +125,7 @@ $$
 $$
 A round proceeds as follows: $\I$ chooses a rule  instance  $r$ of $\LE$ such that $S$ is the conclusion of that rule. Depending on  $r$, the round proceeds as follows:
 \begin{enumerate}
+\item {\em Structural move:} If $r$ is a structural rule with premise $S'$, then the game proceeds in the game state $(S',b)$.
 \item {\em Classical budget decrease:} If $r$ is a unary rule classical with premise $S'$, then the game proceeds in the game state $(S',b')$ where $b=1b'$.
 \item {\em Intuitionistic budget decrease:} If $r$ is a unary rule intuitionistic/neutral with premise $S'$, then the game proceeds in the game state $(S',b')$ where $b=0b'$.
 \item {\em $\Y$-choice:} If $r$ is a binary rule with premises $S_1,S_2$, then $\Y$ chooses $S'\in\{S_1,S_2\}$ and the game proceeds in the game state $(S',b')$ where $b=\{0,1\}b'$, depending on the nature of the rule.
@@ -139,5 +140,20 @@ A {\em play} of $\GLE$ on a game state $(S,b)$ is a sequence $(S_1,b_1),(S_2,b_2
  A strategy on $(S,b)$ is a {\em winning strategy (w.s.)} if all plays following it eventually reach a winning state.
 We write $\wins{}{\GLE}(S,b)$ if $\I$ has a w.s. in the $\GLE$-game starting on $(S,b)$. 
 \end{definition}
-The intuitive reading of $\wins{}{\GLE}(S,b)$ is: The budget~$b$ suffices to win the game $S$. The budget $b$ measures how classical a formula is.
+The intuitive reading of $\wins{}{\GLE}(S,b)$ is: The budget~$b$ suffices to win the game $S$. The budget $b$ measures {\em how classical} a formula is.
+
+\begin{example}\label{peirce}
+Peirce's formula $S=((A\to B)\to A)\to A$ is a classical tautology. Hence $\wins{}{\GLE}(S,111)$. However, $111$ is not the least budget  for winning the game $\wins{}{\GLE}(S,b)$. In fact the minimum budget is $100$ with worse case scenario strategy
+\begin{enumerate}
+\item $(\Seq{\cdot}{(((A\iimp B)\iimp A)\cimp A}{\cdot},100)$ 
+\item $(\Seq{\cdot}{\cdot}{(((A\iimp B)\iimp A)\cimp A},100)$ (structural move)
+\item $(\Seq{A\iimp B)\iimp A}{}{A},00)$ ($\I$ plays $\cimp R$)
+\item $(\Seq{\cdot}{A\iimp B}{A},0)$ ($\Y$ chooses $A\iimp B$)
+\item $(\Seq{A}{B}{A},\epsilon)$ ($\I$ plays $\iimp R$)
+\end{enumerate}
+The other possible choices for $\Y$ are similar or simpler, and show that $b<100$ is not enough for winning the game.
+\end{example}
+
+\magenta{E.P. I am finding the notation for sequents+budget and the macro Seq very disturbing, will change that!}
+
 
