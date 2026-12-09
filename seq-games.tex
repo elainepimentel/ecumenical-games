@@ -1,7 +1,7 @@
 %!TEX root = main.tex
 %!TEX spellcheck = en-UK
 
-In~\cite{DBLP:journals/logcom/MarinPPS25} a pure sequent calculus system ($\LE$) equivalent to Prawitz's ecumenical natural deduction system $\NE$ was proposed\footnote{See \cite{DBLP:conf/dali/MarinPPS20,DBLP:journals/synthese/PimentelPP21,DBLP:conf/wollic/MarinPPS21,DBLP:conf/calco/PimentelP23,Pereira2024} for further discussion on ecumenism, harmony and purity of ecumenical systems.}. The motivation departs from the observation that ``Although being a powerful tool for describing proof-theoretical properties of Prawitz's $\NE$ is not satisfactory as a logical system since it is not pure''. 
+In~\cite{DBLP:journals/logcom/MarinPPS25} a pure sequent calculus system ($\LE$, see Figure~\ref{fig:LE}) equivalent to Prawitz's ecumenical natural deduction system $\NE$ was proposed\footnote{See \cite{DBLP:conf/dali/MarinPPS20,DBLP:journals/synthese/PimentelPP21,DBLP:conf/wollic/MarinPPS21,DBLP:conf/calco/PimentelP23,Pereira2024} for further discussion on ecumenism, harmony and purity of ecumenical systems.}. The motivation departs from the observation that ``Although being a powerful tool for describing proof-theoretical properties of Prawitz's $\NE$ is not satisfactory as a logical system since it is not pure''. 
 
 The strategy in building a pure system is to (i) work with ``a new notion of polarities for ecumenical formulas''; 
 and (ii) use Girard's notion of stoup \cite{DBLP:journals/mscs/Girard91} to control rule applications by separating contexts into bins. In their system, sequents have the form $\Gamma \Rightarrow \Delta;\Sigma$ where $\Gamma, \Delta, \Sigma$ represent multisets of formulas, and the \textit{stoup} $\Sigma$, is limited to containing exactly one formula. Two structural rules, \textit{Store} and \textit{Dereliction}, control how formulas move in and out of the \textit{stoup} area:
@@ -20,6 +20,16 @@ and (ii) use Girard's notion of stoup \cite{DBLP:journals/mscs/Girard91} to cont
         \end{prooftree}
     \end{minipage}
     \end{center}
+    
+It turns out that $\LE$ has all expected meta-level proof theoretic properties, including cut-admissibiliy. In fact, the following cut rules are admissible in $\LE$, where $\Pi^*$ is either $\bot$ or a $P\in\Delta$.
+$$
+\begin{array}{c@{\qquad}c}
+\infer[\cut_P]{\Seq{\Gamma}{\Delta}{ \Pi}}{\Seq{\Gamma}{\Delta}{P} & \Seq{P,\Gamma}{\Delta}{ \Pi}} 
+&
+\infer[\cut_N]{\Seq{\Gamma}{\Delta}{ \Pi}}{\Seq{\Gamma}{ \Pi^*}{\Delta, N} & \Seq{N,\Gamma}{\Delta}{ \Pi}} 
+\end{array}
+$$
+
 
 Our proposal is to develop a game semantics with respect to the pure ecumenical system described above with two players, $\I$  and $\Y$.
 
@@ -239,17 +249,20 @@ $$
 %\qquad
 %\infer[\W]{\Seq{\Gamma}{\Delta}{A}}{\Seq{\Gamma}{\Delta}{\bot}} 
 $$
-%{\sc Cut Rules}
-%$$
-%\begin{array}{c@{\qquad}c}
-%\infer[\cut_P]{\Seq{\Gamma}{\Delta}{ \Pi}}{\Seq{\Gamma}{\Delta}{P} & \Seq{P,\Gamma}{\Delta}{ \Pi}} 
-%&
-%\infer[\cut_N]{\Seq{\Gamma}{\Delta}{ \Pi}}{\Seq{\Gamma}{ \Pi^*}{\Delta, N} & \Seq{N,\Gamma}{\Delta}{ \Pi}} 
-%\end{array}
-%$$
-\caption{Labelled cumenical system $\lLE$. $N$ is negative and $P$ is positive.} %; $p$ is atomic. $\Pi^*$ is either $\bot$ or a $P\in\Delta$.}
+
+\caption{Labelled ecumenical system $\lLE$. $N$ is negative and $P$ is positive.} %; $p$ is atomic. $\Pi^*$ is either $\bot$ or a $P\in\Delta$.}
 \label{fig:lLE}
 \end{figure}
 
+{\sc Cut Rules}
+$$
+\begin{array}{c@{\qquad}c}
+\infer[\cut_P]{\Seqb{?}{\Gamma}{\Delta}{ \Pi}}{\Seqb{a}{\Gamma}{\Delta}{P} & \Seqb{b}{P,\Gamma}{\Delta}{ \Pi}} 
+&
+\infer[\cut_N]{\Seqb{?}{\Gamma}{\Delta}{ \Pi}}{\Seq{a}{\Gamma}{ \Pi^*}{\Delta, N} & \Seq{b}{N,\Gamma}{\Delta}{ \Pi}} 
+\end{array}
+$$
+
+\elaine{Does $\lLE$ have cut-admissibility?}
 
 

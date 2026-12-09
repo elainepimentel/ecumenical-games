@@ -1,9 +1,25 @@
 %!TEX root = main.tex
 %!TEX spellcheck = en-UK
 
-We start by proposing a validity game where the player $\I$ may take two roles as a proponent: classical or intuitionistic. We will denote them by $\PC$ and $\PI$.  
+The  \emph{pre-provability game} is played  by two players, $\I$ and $\Y$, who argue about the derivability of a formula $A$.  At each stage of the game, one player acts as \emph{proponent}, while the other acts as \emph{opponent} of the claim that  $A$ is provable, where $\I$ may take two roles as a proponent: classical or intuitionistic, denoted by $\PC$ and $\PI$.
 
-\elaine{Question: how the intuitionistic proponent ``forgets'' its options when the proponent is classical or $\I$ is playing as a classical oponent?}
+We represent the situation where $\I$ am the classical (resp. intuitionistic) proponent (and $\Y$ are the opponent) by the \emph{game state} $\PC: A $ (resp. $\PI: A $), and the situation where $\I$ am the opponent (and $\Y$ are the proponent) by $\mathbf{O}: A $. We call a game state \emph{atomic} if its involved formula is atomic. 
+%
+The \emph{pre-provability game} rules are depicted in Figure~\ref{fig:prep}.
+
+The {\em provability game} $\mathbf{DG}(\mathbf{P}:A )$ can be thought of as $\I$ and $\Y$ playing all the pre-provability games $\mathbf{G}(\mathbf{P}:A )$ simultaneously. 
+%
+Provability game states are finite sets of the game states, denoted by $g_1 \bigvee ... \bigvee g_n$ 
+% 
+We write $D_1 \bigvee D_2$ for the set union $D_1+D_2$ and $D\bigvee g$ for $D+\{g\}$. 
+We use $\mathbf{DG}(D)$ to denote the provability game starting at $D$. 
+
+\begin{definition}\label{def:win}
+Let $D^{\At}$ denote the provability state consisting of the atomic game states of $D$. $\I$ win and $\Y$ lose at $D$ if for every -model there is a game state in $D^{el}$ where $\I$ win the corresponding semantic game. 
+\end{definition}
+
+In the provability game, $\I$ additionally take the role of a \emph{scheduler}, deciding which game  is to be played next. We signal the chosen game state by underlining it as in $\underline{g}$.
+
 
 \begin{figure}
 \begin{minipage}[t]{\textwidth}
@@ -53,5 +69,5 @@ We start by proposing a validity game where the player $\I$ may take two roles a
 \end{description}
     \hrulefill
 \end{minipage}
-\caption{Pure validity game}
+\caption{Pre-provability game}\label{fig:prep}
 \end{figure}
