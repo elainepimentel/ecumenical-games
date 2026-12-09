@@ -1,7 +1,7 @@
 %!TEX root = main.tex
 %!TEX spellcheck = en-UK
 
-In~\cite{DBLP:journals/logcom/MarinPPS25} a pure sequent calculus system ($\LE$) equivalent to Prawitz's ecumenical natrural deduction system $\NE$ was proposed\footnote{See \cite{DBLP:conf/dali/MarinPPS20,DBLP:journals/synthese/PimentelPP21,DBLP:conf/wollic/MarinPPS21,DBLP:conf/calco/PimentelP23,Pereira2024} for further discussion on ecumenism, harmony and purity of ecumenical systems.}. The motivation departs from the observation that ``Although being a powerful tool for describing proof-theoretical properties of Prawitz's $\NE$ is not satisfactory as a logical system since it is not pure''. 
+In~\cite{DBLP:journals/logcom/MarinPPS25} a pure sequent calculus system ($\LE$) equivalent to Prawitz's ecumenical natural deduction system $\NE$ was proposed\footnote{See \cite{DBLP:conf/dali/MarinPPS20,DBLP:journals/synthese/PimentelPP21,DBLP:conf/wollic/MarinPPS21,DBLP:conf/calco/PimentelP23,Pereira2024} for further discussion on ecumenism, harmony and purity of ecumenical systems.}. The motivation departs from the observation that ``Although being a powerful tool for describing proof-theoretical properties of Prawitz's $\NE$ is not satisfactory as a logical system since it is not pure''. 
 
 The strategy in building a pure system is to (i) work with ``a new notion of polarities for ecumenical formulas''; 
 and (ii) use Girard's notion of stoup \cite{DBLP:journals/mscs/Girard91} to control rule applications by separating contexts into bins. In their system, sequents have the form $\Gamma \Rightarrow \Delta;\Sigma$ where $\Gamma, \Delta, \Sigma$ represent multisets of formulas, and the \textit{stoup} $\Sigma$, is limited to containing exactly one formula. Two structural rules, \textit{Store} and \textit{Dereliction}, control how formulas move in and out of the \textit{stoup} area:
@@ -23,83 +23,77 @@ and (ii) use Girard's notion of stoup \cite{DBLP:journals/mscs/Girard91} to cont
 
 Our proposal is to develop a game semantics with respect to the pure ecumenical system described above with two players, $\I$  and $\Y$.
 
-{\bf TODO:}
-\begin{itemize}
-\item Define positive and negative formulas. In particular, should we have negation? Add the discussion about 2 negations and how it does not affect {\em provability}, but it does matter for the definition of semantics and game steps.
-\item Question: should we have int. and classical atoms? In my opinion we should not! Hence, if you want to win the game $\neg\neg p\to p$ with an intuitionistic negation, then the implication {\em must be}  classical and the cost is 100. Otherwise one could have an intuitionistic implication and the cost would be 0001...
-\item I've commented weakening, since it can be simulated using dereliction and negation. Is this okay?
-\end{itemize}
 
 
 \begin{figure}[htp]
 {\sc Intuitionistic and neutral Rules}
 $$
-\infer[{\wedge L}]{\Seq{\Gamma, A \wedge B}{ \Pi} {\Delta}}{\Seq{\Gamma,
-A, B}{ \Pi}{\Delta}} 
+\infer[{\wedge L}]{\Seq{\Gamma, A \wedge B}{\Delta}{ \Pi} }{\Seq{\Gamma,
+A, B}{\Delta}{ \Pi}} 
 \quad
 \infer[{\wedge R}]{\Seq{\Gamma}
-{A \wedge B}{\Delta}}{\deduce{\Seq{\Gamma} {A}{\Delta}}{} &\deduce{\Seq{\Gamma}{B}{\Delta}}{}} 
+{\Delta}{A \wedge B}}{\deduce{\Seq{\Gamma} {\Delta}{A}}{} &\deduce{\Seq{\Gamma}{\Delta}{B}}{}} 
 $$
 $$
-\infer[{\vee_i L}]{\Seq{\Gamma, A \vee_i B}{ \Pi}{\Delta}
-}{\deduce{\Seq{\Gamma, A}{ \Pi}{\Delta}}{} &\deduce{\Seq{\Gamma,B}{\Pi}{\Delta}}{}} 
+\infer[{\vee_i L}]{\Seq{\Gamma, A \vee_i B}{\Delta}{ \Pi}
+}{\deduce{\Seq{\Gamma, A}{\Delta}{ \Pi}}{} &\deduce{\Seq{\Gamma,B}{\Delta}{\Pi}}{}} 
 \quad
-\infer[{\vee_i R_j}]{\Seq{\Gamma}{ A_1\vee_i A_2}{\Delta}}{\Seq{\Gamma}{ A_j}{\Delta}} 
+\infer[{\vee_i R_j}]{\Seq{\Gamma}{\Delta}{ A_1\vee_i A_2}}{\Seq{\Gamma}{\Delta}{A_j}} 
 $$
 $$
-\infer[{\iimp L}]{\Seq{\Gamma, A\iimp B}{
-\Pi}{\Delta}}
-{\Seq{\Gamma, A\iimp B}{ A}{\Delta} & \Seq{\Gamma , B} 
-{\Pi}\Delta} 
+\infer[{\iimp L}]{\Seq{\Gamma, A\iimp B}{\Delta}{\Pi}}
+{\Seq{\Gamma, A\iimp B}{\Delta}{A} & \Seq{\Gamma, B} 
+{\Delta}{\Pi}} 
 \quad
 \infer[{\iimp R}]{\Seq{\Gamma}
-{A\iimp B}{\Delta}}{\Seq{\Gamma,A}{B}{\Delta}}
+{\Delta}{A\iimp B}}{\Seq{\Gamma,A}{\Delta}{B}}
+$$
+$$
+\infer[{\neg L}]{\Seq{\Gamma,\neg A}{\Delta}{C}
+}{\Seq{\Gamma, \neg A}{\Delta}{A}}
+\quad
+\infer[{\neg R}]{\Seq{\Gamma} 
+{\Delta}{\neg A}}{\Seq{\Gamma,A}{\Delta}{\bot}}
 $$
 {\sc Classical Rules}
 $$
-\infer[\cimp L]{\Seq{\Gamma, A \rightarrow_c B}{C}{\Delta} }{\Seq{\Gamma, A \rightarrow_c B}{A}{\Delta}&\Seq{\Gamma,  B}{\bot}{\Delta}}
+\infer[\cimp L]{\Seq{\Gamma, A \rightarrow_c B}{\Delta}{C} }{\Seq{\Gamma, A \rightarrow_c B}{\Delta}{A}&\Seq{\Gamma,  B}{\Delta}{\bot}}
 \quad
-\infer[\cimp R]{\Seq{\Gamma} {C}{ A\rightarrow_c B,\Delta}}{\Seq{\Gamma, A}{  \bot}{B,\Delta}} 
+\infer[\cimp R]{\Seq{\Gamma}{ A\rightarrow_c B,\Delta}{C}}{\Seq{\Gamma, A}{B,\Delta}{\bot}} 
 $$
 $$
-\infer[\vee_cL]{\Seq{\Gamma,  A \vee_c B}{C}{\Delta}}{\Seq{\Gamma,A}{ \bot}{\Delta} & \Seq{\Gamma,B}{ \bot}{\Delta}} 
+\infer[\vee_cL]{\Seq{\Gamma,  A \vee_c B}{\Delta}{C}}{\Seq{\Gamma,A}{\Delta}{\bot} & \Seq{\Gamma,B}{\Delta}{\bot}} 
 \quad
-\infer[\vee_cR]{\Seq{\Gamma}{C}{A \vee_c B, \Delta}}{\Seq{\Gamma}{ \bot}{A,B,\Delta}}
+\infer[\vee_cR]{\Seq{\Gamma}{A \vee_c B, \Delta}{C}}{\Seq{\Gamma}{A,B,\Delta}{\bot}}
 $$
 %$$
-%\infer[L_c]{\Seq{\Gamma, p_c}{C}{\Delta}}{\Seq{\Gamma,p_i}{ \bot}{\Delta}}
+%\infer[L_c]{\Seq{\Gamma, p_c}{\Delta}{C}}{\Seq{\Gamma,p_i}{ \bot}{\Delta}}
 %\quad
 %\infer[R_c]{\Seq{\Gamma}{C}{p_c,\Delta}}{\Seq{\Gamma}{ \bot}{p_i,\Delta}} 
 %$$
-$$
-\infer[{\neg L}]{\Seq{\Gamma,\neg A}{C}{\Delta}
-}{\Seq{\Gamma, \neg A}{  A}{\Delta}}
-\quad
-\infer[{\neg R}]{\Seq{\Gamma} 
-{C}{\Delta,\neg A}}{\Seq{\Gamma,A}{\bot}{\Delta}}
-$$
+
 {\sc Structural Rules}
 $$
-\infer[\init_i]{\Seq{\Gamma,A}{A}{\Delta}}{} 
+\infer[\init_i]{\Seq{\Gamma,A}{\Delta}{A}}{} 
 \qquad
-\infer[\init_c]{\Seq{\Gamma,A}{\Pi}{A,\Delta}}{} 
+\infer[\init_c]{\Seq{\Gamma,A}{A,\Delta}{\Pi}}{} 
 $$
 $$
-\infer[\D]{\Seq{\Gamma}{C}{P,\Delta}}{\Seq{\Gamma}{ P}{P,\Delta}} 
+\infer[\D]{\Seq{\Gamma}{P,\Delta}{C}}{\Seq{\Gamma}{P,\Delta}{P}} 
 \qquad
-\infer[\store]{\Seq{\Gamma}{N}{\Delta}}{\Seq{\Gamma}{ \bot}{N,\Delta}}
+\infer[\store]{\Seq{\Gamma}{\Delta}{N}}{\Seq{\Gamma}{N,\Delta}{\bot}}
 %\qquad
-%\infer[\W]{\Seq{\Gamma}{A}{\Delta}}{\Seq{\Gamma}{ \bot}{\Delta}} 
+%\infer[\W]{\Seq{\Gamma}{\Delta}{A}}{\Seq{\Gamma}{\Delta}{\bot}} 
 $$
 %{\sc Cut Rules}
 %$$
 %\begin{array}{c@{\qquad}c}
-%\infer[\cut_P]{\Seq{\Gamma}{ \Pi}{\Delta}}{\Seq{\Gamma}{P}{\Delta} & \Seq{P,\Gamma}{ \Pi}{\Delta}} 
+%\infer[\cut_P]{\Seq{\Gamma}{\Delta}{ \Pi}}{\Seq{\Gamma}{\Delta}{P} & \Seq{P,\Gamma}{\Delta}{ \Pi}} 
 %&
-%\infer[\cut_N]{\Seq{\Gamma}{ \Pi}{\Delta}}{\Seq{\Gamma}{ \Pi^*}{\Delta, N} & \Seq{N,\Gamma}{ \Pi}{\Delta}} 
+%\infer[\cut_N]{\Seq{\Gamma}{\Delta}{ \Pi}}{\Seq{\Gamma}{ \Pi^*}{\Delta, N} & \Seq{N,\Gamma}{\Delta}{ \Pi}} 
 %\end{array}
 %$$
-\caption{Ecumenical pure  system $\LE$. $N$ is negative and $P$ is positive; $p$ is atomic.  $\Pi^*$ is either $\bot$ or a $P\in\Delta$.}\label{fig:labEK}
+\caption{Ecumenical pure  system $\LE$. $N$ is negative and $P$ is positive.} %; $p$ is atomic. $\Pi^*$ is either $\bot$ or a $P\in\Delta$.}\label{fig:labEK}
 \end{figure}
 
 We shall  characterise $\LE$ proofs as winning strategies (w.s.) in a two-player game, the players denoted $\I$ and~$\Y$. As usual, 
@@ -112,48 +106,54 @@ only one premise: $\I$ moves to the premise sequent of the corresponding introdu
 \end{itemize}
 The state of the game is represented by \textit{one sequent}, corresponding to the subgame chosen to be played.
 
-Now, to capture the notion of {\em costs}, game states include a {\em budget}, modelled as a finite binary string, that is, an element of $\{0,1\}^{*}$ with empty string $\epsilon$ that decreases whenever a rule is applied. We say that a rule has cost 1 if it is classical, and 0 if it is intuitionistic or neutral.
+Now, to capture the notion of {\em costs}, game states include a {\em budget}, modelled as a finite binary string, that is, an element of $\{0,1\}^{*}$ with empty string $\epsilon$, that decreases whenever a rule is applied. We say that a rule has cost 1 if it is classical, and 0 if it is intuitionistic or neutral.
 %
 Formally we have the following.
 \begin{definition}[The game $\LE$]\label{definition:GLE}
-    $\GLE$ is a game of two players, $\I$ and $\Y$. Game states are tuples $(S,b)$, where $S$ is a sequent and $b\in \{0,1\}^{*}$ is a ``budget''.
+    $\GLE$ is a game of two players, $\I$ and $\Y$. Game states are tuples $\gs{S}{b}$, where $S$ is a sequent and $b\in \{0,1\}^{*}$ is a ``budget''.
 $\GLE$ proceeds in rounds, where he successor state is determined according to the following rule:
 $$
 \begin{array}{lll}
-(S,b)&\quad\leadsto\quad&  \quad (S',b')
+\gs{S}{b}&\quad\leadsto\quad&  \quad \gs{S'}{b'}
 \end{array}
 $$
 A round proceeds as follows: $\I$ chooses a rule  instance  $r$ of $\LE$ such that $S$ is the conclusion of that rule. Depending on  $r$, the round proceeds as follows:
 \begin{enumerate}
-\item {\em Structural move:} If $r$ is a structural rule with premise $S'$, then the game proceeds in the game state $(S',b)$.
-\item {\em Classical budget decrease:} If $r$ is a unary rule classical with premise $S'$, then the game proceeds in the game state $(S',b')$ where $b=1b'$.
-\item {\em Intuitionistic budget decrease:} If $r$ is a unary rule intuitionistic/neutral with premise $S'$, then the game proceeds in the game state $(S',b')$ where $b=0b'$.
-\item {\em $\Y$-choice:} If $r$ is a binary rule with premises $S_1,S_2$, then $\Y$ chooses $S'\in\{S_1,S_2\}$ and the game proceeds in the game state $(S',b')$ where $b=\{0,1\}b'$, depending on the nature of the rule.
+\item {\em Structural move:} If $r$ is a structural rule with premise $S'$, then the game proceeds in the game state $\gs{S'}{b}$.
+\item {\em Classical budget decrease:} If $r$ is a unary rule classical with premise $S'$, then the game proceeds in the game state $\gs{S'}{b'}$ where $b=1b'$.
+\item {\em Intuitionistic budget decrease:} If $r$ is a unary rule intuitionistic/neutral with premise $S'$, then the game proceeds in the game state $\gs{S'}{b'}$ where $b=0b'$.
+\item {\em $\Y$-choice:} If $r$ is a binary rule with premises $S_1,S_2$, then $\Y$ chooses $S'\in\{S_1,S_2\}$ and the game proceeds in the game state $\gs{S'}{b'}$ where $b=\{0,1\}b'$, depending on the nature of the rule.
 \end{enumerate}
 
-\noindent A {\em winning state} (for $\I$) is a game state $(S,b)$ such that $S$ is an initial sequent of $\LE$ and $b\geq \epsilon$.
+\noindent A {\em winning state} (for $\I$) is a game state $\gs{S}{b}$ such that $S$ is an initial sequent of $\LE$ and $b\geq \epsilon$.
 \end{definition}
 
 \begin{definition}[Plays and strategies]
-A {\em play} of $\GLE$ on a game state $(S,b)$ is a sequence $(S_1,b_1),(S_2,b_2),\ldots,(S_n,b_n)$ of game states, where $(S_1,b_1)=(S,b)$ and each $(S_{i+1},b_{i+1})$ arises by playing one round on $(S_i,b_i)$.
- A {\em strategy} (for $\I$) on a game state $(S,b)$ is defined as a function telling $\I$ how to move in any given state. 
- A strategy on $(S,b)$ is a {\em winning strategy (w.s.)} if all plays following it eventually reach a winning state.
-We write $\wins{}{\GLE}(S,b)$ if $\I$ has a w.s. in the $\GLE$-game starting on $(S,b)$. 
+A {\em play} of $\GLE$ on a game state $\gs{S}{b}$ is a sequence $\gs{S_1}{b_1},\gs{S_2}{b_2},\ldots,\gs{S_n}{b_n}$ of game states, where $\gs{S_1}{b_1}=\gs{S}{b}$ and each $\gs{S_{i+1}}{b_{i+1}}$ arises by playing one round on $\gs{S_i}{b_i}$.
+ A {\em strategy} (for $\I$) on a game state $\gs{S}{b}$ is defined as a function telling $\I$ how to move in any given state. 
+ A strategy on $\gs{S}{b}$ is a {\em winning strategy (w.s.)} if all plays following it eventually reach a winning state.
+We write $\wins{}{\GLE}\gs{S}{b}$ if $\I$ has a w.s. in the $\GLE$-game starting on $\gs{S}{b}$. 
 \end{definition}
-The intuitive reading of $\wins{}{\GLE}(S,b)$ is: The budget~$b$ suffices to win the game $S$. The budget $b$ measures {\em how classical} a formula is.
+The intuitive reading of $\wins{}{\GLE}\gs{S}{b}$ is: The budget~$b$ suffices to win the game $S$. The budget $b$ measures {\em how classical} a formula is.
 
 \begin{example}\label{peirce}
-Peirce's formula $S=((A\to B)\to A)\to A$ is a classical tautology. Hence $\wins{}{\GLE}(S,111)$. However, $111$ is not the least budget  for winning the game $\wins{}{\GLE}(S,b)$. In fact the minimum budget is $100$ with worse case scenario strategy
+Peirce's formula $S=((A\to B)\to A)\to A$ is a classical tautology. Hence $\wins{}{\GLE}\gs{S}{111}$. However, $111$ is not the least budget  for winning the game $\wins{}{\GLE}\gs{S}{b}$. In fact the minimum budget is $100$ with the following worse case scenario strategy
 \begin{enumerate}
-\item $(\Seq{\cdot}{(((A\iimp B)\iimp A)\cimp A}{\cdot},100)$ 
-\item $(\Seq{\cdot}{\cdot}{(((A\iimp B)\iimp A)\cimp A},100)$ (structural move)
-\item $(\Seq{A\iimp B)\iimp A}{}{A},00)$ ($\I$ plays $\cimp R$)
-\item $(\Seq{\cdot}{A\iimp B}{A},0)$ ($\Y$ chooses $A\iimp B$)
-\item $(\Seq{A}{B}{A},\epsilon)$ ($\I$ plays $\iimp R$)
+\item $\gs{\Seq{\cdot}{\cdot}{((A\iimp B)\iimp A)\cimp A}}{100}$ 
+\item $\gs{\Seq{\cdot}{((A\iimp B)\iimp A)\cimp A}{\cdot}}{100}$ (structural move)
+\item $\gs{\Seq{(A\iimp B)\iimp A}{A}{\cdot}}{00}$ ($\I$ plays $\cimp R$)
+\item $\gs{\Seq{\cdot}{A}{A\iimp B}}{0}$ ($\Y$ chooses $A\iimp B$)
+\item $\gs{\Seq{A}{A}{B}}{\epsilon}$ ($\I$ plays $\iimp R$)
 \end{enumerate}
 The other possible choices for $\Y$ are similar or simpler, and show that $b<100$ is not enough for winning the game.
 \end{example}
 
-\magenta{E.P. I am finding the notation for sequents+budget and the macro Seq very disturbing, will change that!}
+{\bf TODO:}
+\begin{itemize}
+\item Define positive and negative formulas. In particular, should we have negation? Add the discussion about 2 negations and how it does not affect {\em provability}, but it does matter for the definition of semantics and game steps.
+\item Question: should we have int. and classical atoms? In my opinion we should not! Hence, if you want to win the game $\neg\neg p\to p$ with an intuitionistic negation, then the implication {\em must be}  classical and the cost is 100. Otherwise one could have an intuitionistic implication and the cost would be 0001...
+\item I've commented weakening, since it can be simulated using dereliction and negation. Is this okay?
+\end{itemize}
+
 
 
