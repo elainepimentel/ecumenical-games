@@ -23,9 +23,7 @@ and (ii) use Girard's notion of stoup \cite{DBLP:journals/mscs/Girard91} to cont
 
 Our proposal is to develop a game semantics with respect to the pure ecumenical system described above with two players, $\I$  and $\Y$.
 
-
-
-\begin{figure}[htp]
+\begin{figure}[ht]
 {\sc Intuitionistic and neutral Rules}
 $$
 \infer[{\wedge L}]{\Seq{\Gamma, A \wedge B}{\Delta}{ \Pi} }{\Seq{\Gamma,
@@ -93,7 +91,8 @@ $$
 %\infer[\cut_N]{\Seq{\Gamma}{\Delta}{ \Pi}}{\Seq{\Gamma}{ \Pi^*}{\Delta, N} & \Seq{N,\Gamma}{\Delta}{ \Pi}} 
 %\end{array}
 %$$
-\caption{Ecumenical pure  system $\LE$. $N$ is negative and $P$ is positive.} %; $p$ is atomic. $\Pi^*$ is either $\bot$ or a $P\in\Delta$.}\label{fig:labEK}
+\caption{Ecumenical pure  system $\LE$. $N$ is negative and $P$ is positive.} %; $p$ is atomic. $\Pi^*$ is either $\bot$ or a $P\in\Delta$.}
+\label{fig:LE}
 \end{figure}
 
 We shall  characterise $\LE$ proofs as winning strategies (w.s.) in a two-player game, the players denoted $\I$ and~$\Y$. As usual, 
@@ -128,16 +127,23 @@ A round proceeds as follows: $\I$ chooses a rule  instance  $r$ of $\LE$ such th
 \noindent A {\em winning state} (for $\I$) is a game state $\gs{S}{b}$ such that $S$ is an initial sequent of $\LE$ and $b\geq \epsilon$.
 \end{definition}
 
+\elaine{How do we compare strings? For example, should 01 be greater or smaller than 0011? Also, maybe we can prove that we need at most one ``1''?}
+
 \begin{definition}[Plays and strategies]
 A {\em play} of $\GLE$ on a game state $\gs{S}{b}$ is a sequence $\gs{S_1}{b_1},\gs{S_2}{b_2},\ldots,\gs{S_n}{b_n}$ of game states, where $\gs{S_1}{b_1}=\gs{S}{b}$ and each $\gs{S_{i+1}}{b_{i+1}}$ arises by playing one round on $\gs{S_i}{b_i}$.
  A {\em strategy} (for $\I$) on a game state $\gs{S}{b}$ is defined as a function telling $\I$ how to move in any given state. 
  A strategy on $\gs{S}{b}$ is a {\em winning strategy (w.s.)} if all plays following it eventually reach a winning state.
 We write $\wins{}{\GLE}\gs{S}{b}$ if $\I$ has a w.s. in the $\GLE$-game starting on $\gs{S}{b}$. 
 \end{definition}
-The intuitive reading of $\wins{}{\GLE}\gs{S}{b}$ is: The budget~$b$ suffices to win the game $S$. The budget $b$ measures {\em how classical} a formula is.
+The intuitive reading of $\wins{}{\GLE}\gs{S}{b}$ is: The budget~$b$ suffices to win the game~$S$ and measures {\em how classical} a formula is. Indeed, starting from a formula without subscripts $i,c$, one could seek an ecumenical decoration that makes it provable in $\LE$ with the smallest possible budget, provided such a decoration exists. 
+%Formally, given a decoration function from propositional (classical/intuitionistic) formula to ecumenical formulas,
+
+\begin{definition}\label{def:dec}
+Let $\mathcal{E}$ be the set of ecumenical formulas and $\mathcal{P}$ the set of undecorated propositional formulas. The {\em forgetful function} $\phi\colon\mathcal{E}\to\mathcal{P}$ erases the subscripts $i,c$. A {\em decoration function} $\delta\colon\mathcal{P}\to\mathcal{E}$ assigns to each formula a decoration obtained by marking every occurrence of a non-neutral connective with either $i$ or $c$. Thus, $\phi\circ\delta=\mathrm{id}_{\mathcal{P}}$.
+\end{definition}
 
 \begin{example}\label{peirce}
-Peirce's formula $S=((A\to B)\to A)\to A$ is a classical tautology. Hence $\wins{}{\GLE}\gs{S}{111}$. However, $111$ is not the least budget  for winning the game $\wins{}{\GLE}\gs{S}{b}$. In fact the minimum budget is $100$ with the following worse case scenario strategy
+The Peirce's formula $F=((A\to B)\to A)\to A$ is a classical tautology. Hence its decoration $\delta(F)=((A\cimp B)\cimp A)\cimp A$ is provable in $\LE$ and we have $\wins{}{\GLE}\gs{\Seq{\cdot}{\cdot}{\delta(F)}}{111}$. However, $111$ is not the least budget for winning the game $\wins{}{\GLE}\gs{\Seq{\cdot}{\cdot}{\delta'(F)}}{b}$ for some decoration $\delta'$. In fact the minimum budget is $100$ for the decoration $\delta'(F)=((A\iimp B)\iimp A)\cimp A$, with the following worse case scenario strategy
 \begin{enumerate}
 \item $\gs{\Seq{\cdot}{\cdot}{((A\iimp B)\iimp A)\cimp A}}{100}$ 
 \item $\gs{\Seq{\cdot}{((A\iimp B)\iimp A)\cimp A}{\cdot}}{100}$ (structural move)
@@ -148,12 +154,102 @@ Peirce's formula $S=((A\to B)\to A)\to A$ is a classical tautology. Hence $\wins
 The other possible choices for $\Y$ are similar or simpler, and show that $b<100$ is not enough for winning the game.
 \end{example}
 
-{\bf TODO:}
-\begin{itemize}
-\item Define positive and negative formulas. In particular, should we have negation? Add the discussion about 2 negations and how it does not affect {\em provability}, but it does matter for the definition of semantics and game steps.
-\item Question: should we have int. and classical atoms? In my opinion we should not! Hence, if you want to win the game $\neg\neg p\to p$ with an intuitionistic negation, then the implication {\em must be}  classical and the cost is 100. Otherwise one could have an intuitionistic implication and the cost would be 0001...
-\item I've commented weakening, since it can be simulated using dereliction and negation. Is this okay?
-\end{itemize}
+In the games proposed in~\cite{DBLP:conf/tableaux/LangOPF19,DBLP:conf/csl/PimentelOLFF25}, the budget is a non-negative real number, and information about it is entirely lost in the proof-theoretic representation. 
+%
+In our setting, the situation is somewhat different, since $\I$ must take the budget into account when choosing the next move. Thus, the structure of the budget, \ie the positions of the $0$'s and $1$'s in the string, helps determine the proof strategy.
+%
+Nevertheless, the game may end with a nonempty budget, and additional bits appended to a winning budget can be left unused. Consequently, any extension\footnote{A string $a$ is an extension of $b$ if $b$ is a prefix of $a$, that is, $a=bc$ for some string $c$.} of a winning budget $b$ is also a winning budget. We therefore obtain the following weak adequacy theorem.
+
+\begin{theorem}\label{theorem:wadeq}
+Let $S$ be a sequent. Then
+\[
+\exists b\in\{0,1\}^*\,
+\left(\wins{}{\GLE}\gs{S}{b}\right)
+\quad\iff\quad
+\vdash_{\LE} S.
+\]
+\end{theorem}
+
+To obtain an exact correspondence between the game and the sequent system, we follow~\cite{DBLP:conf/tableaux/LangOPF19} and propose a labelled extension of $\LE$, denoted by $\lLE$. An $\lLE$-proof is built from labelled sequents $b:S$, where $S$ is an ecumenical sequent and $b\in\{0,1\}^*$.
+%
+Unlike in the ecumenical game defined above, in the labelled calculus we must specify how to combine the budgets associated with the two premises of a rule. It is not immediately clear how to do this for string budgets.
+%
+In~\cite{DBLP:conf/tableaux/LangOPF19}, this was handled by taking the maximum of the premise budgets for additive rules and their sum for multiplicative rules.
+
+
+The complete system is given in Figure~\ref{fig:lLE}. \elaine{Katya: how should we proceed here?}
+
+\begin{figure}[ht]
+{\sc Intuitionistic and neutral Rules}
+$$
+\infer[{\wedge L}]{\Seqb{0b}{\Gamma, A \wedge B}{\Delta}{ \Pi} }{\Seqb{b}{\Gamma,
+A, B}{\Delta}{ \Pi}} 
+\quad
+\infer[{\wedge R}]{\Seqb{?}{\Gamma}
+{\Delta}{A \wedge B}}{\deduce{\Seqb{a}{\Gamma} {\Delta}{A}}{} &\deduce{\Seqb{b}{\Gamma}{\Delta}{B}}{}} 
+$$
+$$
+\infer[{\vee_i L}]{\Seqb{?}{\Gamma, A \vee_i B}{\Delta}{ \Pi}
+}{\deduce{\Seqb{a}{\Gamma, A}{\Delta}{ \Pi}}{} &\deduce{\Seqb{b}{\Gamma,B}{\Delta}{\Pi}}{}} 
+\quad
+\infer[{\vee_i R_j}]{\Seqb{0b}{\Gamma}{\Delta}{ A_1\vee_i A_2}}{\Seqb{b}{\Gamma}{\Delta}{A_j}} 
+$$
+$$
+\infer[{\iimp L}]{\Seqb{?}{\Gamma, A\iimp B}{\Delta}{\Pi}}
+{\Seqb{a}{\Gamma, A\iimp B}{\Delta}{A} & \Seqb{b}{\Gamma, B} 
+{\Delta}{\Pi}} 
+\quad
+\infer[{\iimp R}]{\Seqb{0b}{\Gamma}
+{\Delta}{A\iimp B}}{\Seqb{b}{\Gamma,A}{\Delta}{B}}
+$$
+$$
+\infer[{\neg L}]{\Seqb{0b}{\Gamma,\neg A}{\Delta}{C}
+}{\Seqb{b}{\Gamma, \neg A}{\Delta}{A}}
+\quad
+\infer[{\neg R}]{\Seqb{0b}{\Gamma} 
+{\Delta}{\neg A}}{\Seqb{b}{\Gamma,A}{\Delta}{\bot}}
+$$
+{\sc Classical Rules}
+$$
+\infer[\cimp L]{\Seqb{?}{\Gamma, A \rightarrow_c B}{\Delta}{C} }{\Seqb{a}{\Gamma, A \rightarrow_c B}{\Delta}{A}&\Seqb{b}{\Gamma,  B}{\Delta}{\bot}}
+\quad
+\infer[\cimp R]{\Seqb{1b}{\Gamma}{ A\rightarrow_c B,\Delta}{C}}{\Seqb{b}{\Gamma, A}{B,\Delta}{\bot}} 
+$$
+$$
+\infer[\vee_cL]{\Seqb{?}{\Gamma,  A \vee_c B}{\Delta}{C}}{\Seqb{a}{\Gamma,A}{\Delta}{\bot} & \Seqb{b}{\Gamma,B}{\Delta}{\bot}} 
+\quad
+\infer[\vee_cR]{\Seqb{1b}{\Gamma}{A \vee_c B, \Delta}{C}}{\Seqb{b}{\Gamma}{A,B,\Delta}{\bot}}
+$$
+%$$
+%\infer[L_c]{\Seq{\Gamma, p_c}{\Delta}{C}}{\Seq{\Gamma,p_i}{ \bot}{\Delta}}
+%\quad
+%\infer[R_c]{\Seq{\Gamma}{C}{p_c,\Delta}}{\Seq{\Gamma}{ \bot}{p_i,\Delta}} 
+%$$
+
+{\sc Structural Rules}
+$$
+\infer[\init_i,\; b\geq \epsilon]{\Seqb{b}{\Gamma,A}{\Delta}{A}}{} 
+\qquad
+\infer[\init_c,\; b\geq \epsilon]{\Seqb{b}{\Gamma,A}{A,\Delta}{\Pi}}{} 
+$$
+$$
+\infer[\D]{\Seqb{b}{\Gamma}{P,\Delta}{C}}{\Seqb{b}{\Gamma}{P,\Delta}{P}} 
+\qquad
+\infer[\store]{\Seqb{b}{\Gamma}{\Delta}{N}}{\Seqb{b}{\Gamma}{N,\Delta}{\bot}}
+%\qquad
+%\infer[\W]{\Seq{\Gamma}{\Delta}{A}}{\Seq{\Gamma}{\Delta}{\bot}} 
+$$
+%{\sc Cut Rules}
+%$$
+%\begin{array}{c@{\qquad}c}
+%\infer[\cut_P]{\Seq{\Gamma}{\Delta}{ \Pi}}{\Seq{\Gamma}{\Delta}{P} & \Seq{P,\Gamma}{\Delta}{ \Pi}} 
+%&
+%\infer[\cut_N]{\Seq{\Gamma}{\Delta}{ \Pi}}{\Seq{\Gamma}{ \Pi^*}{\Delta, N} & \Seq{N,\Gamma}{\Delta}{ \Pi}} 
+%\end{array}
+%$$
+\caption{Labelled cumenical system $\lLE$. $N$ is negative and $P$ is positive.} %; $p$ is atomic. $\Pi^*$ is either $\bot$ or a $P\in\Delta$.}
+\label{fig:lLE}
+\end{figure}
 
 
 

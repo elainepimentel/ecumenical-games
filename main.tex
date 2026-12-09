@@ -122,6 +122,15 @@ Outline:
 \end{itemize}
 \end{enumerate}
 
+
+{\bf TODO:}
+\begin{itemize}
+\item Define positive and negative formulas. In particular, should we have negation? Add the discussion about 2 negations and how it does not affect {\em provability}, but it does matter for the definition of semantics and game steps.
+\item Question: should we have int. and classical atoms? In my opinion we should not! Hence, if you want to win the game $\neg\neg p\to p$ with an intuitionistic negation, then the implication {\em must be}  classical and the cost is 100. Otherwise one could have an intuitionistic implication and the cost would be 0001...
+\item I've commented weakening, since it can be simulated using dereliction and negation. Is this okay?
+\end{itemize}
+
+
 \section{From sequents to games}\label{sec:seq-games}
 \input{seq-games}
 
