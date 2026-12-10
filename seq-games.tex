@@ -137,7 +137,7 @@ A round proceeds as follows: $\I$ chooses a rule  instance  $r$ of $\LE$ such th
 \noindent A {\em winning state} (for $\I$) is a game state $\gs{S}{b}$ such that $S$ is an initial sequent of $\LE$ and $b\geq \epsilon$.
 \end{definition}
 
-\elaine{How do we compare strings? For example, should 01 be greater or smaller than 0011? Also, maybe we can prove that we need at most one ``1''?}
+\elaine{How do we compare strings? For example, should 01 be greater or smaller than 0011? }
 
 \begin{definition}[Plays and strategies]
 A {\em play} of $\GLE$ on a game state $\gs{S}{b}$ is a sequence $\gs{S_1}{b_1},\gs{S_2}{b_2},\ldots,\gs{S_n}{b_n}$ of game states, where $\gs{S_1}{b_1}=\gs{S}{b}$ and each $\gs{S_{i+1}}{b_{i+1}}$ arises by playing one round on $\gs{S_i}{b_i}$.
@@ -195,7 +195,7 @@ $$
 \infer[{\wedge L}]{\Seqb{0b}{\Gamma, A \wedge B}{\Delta}{ \Pi} }{\Seqb{b}{\Gamma,
 A, B}{\Delta}{ \Pi}} 
 \quad
-\infer[{\wedge R}]{\Seqb{?}{\Gamma}
+\infer[{\wedge R}]{\Seqb{0\max(a,b)}{\Gamma}
 {\Delta}{A \wedge B}}{\deduce{\Seqb{a}{\Gamma} {\Delta}{A}}{} &\deduce{\Seqb{b}{\Gamma}{\Delta}{B}}{}} 
 $$
 $$
@@ -257,9 +257,9 @@ $$
 {\sc Cut Rules}
 $$
 \begin{array}{c@{\qquad}c}
-\infer[\cut_P]{\Seqb{?}{\Gamma}{\Delta}{ \Pi}}{\Seqb{a}{\Gamma}{\Delta}{P} & \Seqb{b}{P,\Gamma}{\Delta}{ \Pi}} 
+\infer[\cut_P]{\Seqb{0\max(a,b)}{\Gamma}{\Delta}{ \Pi}}{\Seqb{a}{\Gamma}{\Delta}{P} & \Seqb{b}{P,\Gamma}{\Delta}{ \Pi}} 
 &
-\infer[\cut_N]{\Seqb{?}{\Gamma}{\Delta}{ \Pi}}{\Seq{a}{\Gamma}{ \Pi^*}{\Delta, N} & \Seq{b}{N,\Gamma}{\Delta}{ \Pi}} 
+\infer[\cut_N]{\Seqb{1\max(a,b)}{\Gamma}{\Delta}{ \Pi}}{\Seqb{a}{\Gamma}{\Delta, N}{ \Pi^*} & \Seqb{b}{N,\Gamma}{\Delta}{ \Pi}} 
 \end{array}
 $$
 
