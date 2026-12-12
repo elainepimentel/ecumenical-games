@@ -130,14 +130,14 @@ A round proceeds as follows: $\I$ chooses a rule  instance  $r$ of $\LE$ such th
 \begin{enumerate}
 \item {\em Structural move:} If $r$ is a structural rule with premise $S'$, then the game proceeds in the game state $\gs{S'}{b}$.
 \item {\em Classical budget decrease:} If $r$ is a unary rule classical with premise $S'$, then the game proceeds in the game state $\gs{S'}{b'}$ where $b=1b'$.
-\item {\em Intuitionistic budget decrease:} If $r$ is a unary rule intuitionistic/neutral with premise $S'$, then the game proceeds in the game state $\gs{S'}{b'}$ where $b=0b'$.
+\item {\em Intuitionistic budget decrease:} If $r$ is a unary rule intuitionistic/neutral with premise $S'$, then the game proceeds in the game state $\gs{S'}{b'}$ where $b=\{0,1\}b'$.
 \item {\em $\Y$-choice:} If $r$ is a binary rule with premises $S_1,S_2$, then $\Y$ chooses $S'\in\{S_1,S_2\}$ and the game proceeds in the game state $\gs{S'}{b'}$ where $b=\{0,1\}b'$, depending on the nature of the rule.
 \end{enumerate}
 
 \noindent A {\em winning state} (for $\I$) is a game state $\gs{S}{b}$ such that $S$ is an initial sequent of $\LE$ and $b\geq \epsilon$.
 \end{definition}
 
-\elaine{How do we compare strings? For example, should 01 be greater or smaller than 0011? }
+\elaine{I have changed this a bit. Now the intuitionistic player can play with budget 1 as well, she would be spending more that necessary -- she is generous :)}
 
 \begin{definition}[Plays and strategies]
 A {\em play} of $\GLE$ on a game state $\gs{S}{b}$ is a sequence $\gs{S_1}{b_1},\gs{S_2}{b_2},\ldots,\gs{S_n}{b_n}$ of game states, where $\gs{S_1}{b_1}=\gs{S}{b}$ and each $\gs{S_{i+1}}{b_{i+1}}$ arises by playing one round on $\gs{S_i}{b_i}$.
@@ -151,6 +151,8 @@ The intuitive reading of $\wins{}{\GLE}\gs{S}{b}$ is: The budget~$b$ suffices to
 \begin{definition}\label{def:dec}
 Let $\mathcal{E}$ be the set of ecumenical formulas and $\mathcal{P}$ the set of undecorated propositional formulas. The {\em forgetful function} $\phi\colon\mathcal{E}\to\mathcal{P}$ erases the subscripts $i,c$. A {\em decoration function} $\delta\colon\mathcal{P}\to\mathcal{E}$ assigns to each formula a decoration obtained by marking every occurrence of a non-neutral connective with either $i$ or $c$. Thus, $\phi\circ\delta=\mathrm{id}_{\mathcal{P}}$.
 \end{definition}
+
+\elaine{We should be able to prove that the budget for proving $\Seq\cdot\cdot{\delta(\phi(A))}$ should have at most one ``1'' -- Seldin's result Luis? However, note that this is not true for general ecumenical sequents. Moreover, in real world applications like Dowek's Dedukti, you mix formulas coming from different proof assistants, so it is not interesting to have this kind of restriction.}
 
 \begin{example}\label{peirce}
 The Peirce's formula $F=((A\to B)\to A)\to A$ is a classical tautology. Hence its decoration $\delta(F)=((A\cimp B)\cimp A)\cimp A$ is provable in $\LE$ and we have $\wins{}{\GLE}\gs{\Seq{\cdot}{\cdot}{\delta(F)}}{111}$. However, $111$ is not the least budget for winning the game $\wins{}{\GLE}\gs{\Seq{\cdot}{\cdot}{\delta'(F)}}{b}$ for some decoration $\delta'$. In fact the minimum budget is $100$ for the decoration $\delta'(F)=((A\iimp B)\iimp A)\cimp A$, with the following worse case scenario strategy
@@ -166,9 +168,9 @@ The other possible choices for $\Y$ are similar or simpler, and show that $b<100
 
 In the games proposed in~\cite{DBLP:conf/tableaux/LangOPF19,DBLP:conf/csl/PimentelOLFF25}, the budget is a non-negative real number, and information about it is entirely lost in the proof-theoretic representation. 
 %
-In our setting, the situation is somewhat different, since $\I$ must take the budget into account when choosing the next move. Thus, the structure of the budget, \ie the positions of the $0$'s and $1$'s in the string, helps determine the proof strategy.
+In our setting, the situation is somewhat different, since $\I$ must take the budget into account when choosing the next move. Thus, the structure of the budget, \ie, the positions of the $0$'s and $1$'s in the string, helps determine the proof strategy.
 %
-Nevertheless, the game may end with a nonempty budget, and additional bits appended to a winning budget can be left unused. Consequently, any extension\footnote{A string $a$ is an extension of $b$ if $b$ is a prefix of $a$, that is, $a=bc$ for some string $c$.} of a winning budget $b$ is also a winning budget. We therefore obtain the following weak adequacy theorem.
+Nevertheless, the intuitionistic player can play with budget 1 as well, in this case she would be spending more that necessary -- she is generous. Moreover, a game may end with a nonempty budget, and additional bits appended to a winning budget can be left unused. Consequently, any extension\footnote{A string $a$ is an extension of $b$ if $b$ is a prefix of $a$, that is, $a=bc$ for some string $c$.} of a winning budget $b$ is also a winning budget. We therefore obtain the following weak adequacy theorem.
 
 \begin{theorem}\label{theorem:wadeq}
 Let $S$ be a sequent. Then
@@ -187,7 +189,7 @@ Unlike in the ecumenical game defined above, in the labelled calculus we must sp
 In~\cite{DBLP:conf/tableaux/LangOPF19}, this was handled by taking the maximum of the premise budgets for additive rules and their sum for multiplicative rules.
 
 
-The complete system is given in Figure~\ref{fig:lLE}. \elaine{Katya: how should we proceed here?}
+The complete system is given in Figure~\ref{fig:lLE}. 
 
 \begin{figure}[ht]
 {\sc Intuitionistic and neutral Rules}
@@ -199,13 +201,13 @@ A, B}{\Delta}{ \Pi}}
 {\Delta}{A \wedge B}}{\deduce{\Seqb{a}{\Gamma} {\Delta}{A}}{} &\deduce{\Seqb{b}{\Gamma}{\Delta}{B}}{}} 
 $$
 $$
-\infer[{\vee_i L}]{\Seqb{?}{\Gamma, A \vee_i B}{\Delta}{ \Pi}
+\infer[{\vee_i L}]{\Seqb{0\max(a,b)}{\Gamma, A \vee_i B}{\Delta}{ \Pi}
 }{\deduce{\Seqb{a}{\Gamma, A}{\Delta}{ \Pi}}{} &\deduce{\Seqb{b}{\Gamma,B}{\Delta}{\Pi}}{}} 
 \quad
 \infer[{\vee_i R_j}]{\Seqb{0b}{\Gamma}{\Delta}{ A_1\vee_i A_2}}{\Seqb{b}{\Gamma}{\Delta}{A_j}} 
 $$
 $$
-\infer[{\iimp L}]{\Seqb{?}{\Gamma, A\iimp B}{\Delta}{\Pi}}
+\infer[{\iimp L}]{\Seqb{0\max(a,b)}{\Gamma, A\iimp B}{\Delta}{\Pi}}
 {\Seqb{a}{\Gamma, A\iimp B}{\Delta}{A} & \Seqb{b}{\Gamma, B} 
 {\Delta}{\Pi}} 
 \quad
@@ -221,12 +223,12 @@ $$
 $$
 {\sc Classical Rules}
 $$
-\infer[\cimp L]{\Seqb{?}{\Gamma, A \rightarrow_c B}{\Delta}{C} }{\Seqb{a}{\Gamma, A \rightarrow_c B}{\Delta}{A}&\Seqb{b}{\Gamma,  B}{\Delta}{\bot}}
+\infer[\cimp L]{\Seqb{1\max(a,b)}{\Gamma, A \rightarrow_c B}{\Delta}{C} }{\Seqb{a}{\Gamma, A \rightarrow_c B}{\Delta}{A}&\Seqb{b}{\Gamma,  B}{\Delta}{\bot}}
 \quad
 \infer[\cimp R]{\Seqb{1b}{\Gamma}{ A\rightarrow_c B,\Delta}{C}}{\Seqb{b}{\Gamma, A}{B,\Delta}{\bot}} 
 $$
 $$
-\infer[\vee_cL]{\Seqb{?}{\Gamma,  A \vee_c B}{\Delta}{C}}{\Seqb{a}{\Gamma,A}{\Delta}{\bot} & \Seqb{b}{\Gamma,B}{\Delta}{\bot}} 
+\infer[\vee_cL]{\Seqb{1\max(a,b)}{\Gamma,  A \vee_c B}{\Delta}{C}}{\Seqb{a}{\Gamma,A}{\Delta}{\bot} & \Seqb{b}{\Gamma,B}{\Delta}{\bot}} 
 \quad
 \infer[\vee_cR]{\Seqb{1b}{\Gamma}{A \vee_c B, \Delta}{C}}{\Seqb{b}{\Gamma}{A,B,\Delta}{\bot}}
 $$
@@ -254,15 +256,17 @@ $$
 \label{fig:lLE}
 \end{figure}
 
+\subsection{Cut-admissibility}
+
+It would be interesting to try to understand how the introduction of the cut rule would affect the cut-elimination. In fact, given the cut rules
+
 {\sc Cut Rules}
 $$
 \begin{array}{c@{\qquad}c}
-\infer[\cut_P]{\Seqb{0\max(a,b)}{\Gamma}{\Delta}{ \Pi}}{\Seqb{a}{\Gamma}{\Delta}{P} & \Seqb{b}{P,\Gamma}{\Delta}{ \Pi}} 
+\infer[\cut_P]{\Seqb{x}{\Gamma}{\Delta}{ \Pi}}{\Seqb{a}{\Gamma}{\Delta}{P} & \Seqb{b}{P,\Gamma}{\Delta}{ \Pi}} 
 &
-\infer[\cut_N]{\Seqb{1\max(a,b)}{\Gamma}{\Delta}{ \Pi}}{\Seqb{a}{\Gamma}{\Delta, N}{ \Pi^*} & \Seqb{b}{N,\Gamma}{\Delta}{ \Pi}} 
+\infer[\cut_N]{\Seqb{x}{\Gamma}{\Delta}{ \Pi}}{\Seqb{a}{\Gamma}{\Delta, N}{ \Pi^*} & \Seqb{b}{N,\Gamma}{\Delta}{ \Pi}} 
 \end{array}
 $$
-
-\elaine{Does $\lLE$ have cut-admissibility?}
-
+it is not clear how to determine the of $x$, since the cut-elimination process can increase the length of proofs exponentially.
 
